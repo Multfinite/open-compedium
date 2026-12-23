@@ -1,0 +1,49 @@
+:root {
+  --dark-background: #101218;
+  --dark-sidebar: #12141b;
+  --dark-panel: #161922;
+  --dark-panel-hover: #1b1e29;
+  --dark-text: #e8eaf0;
+  --dark-muted: #9aa0b0;
+  --dark-faint: #8b90a1;
+  --dark-border: #292d38;
+  --dark-soft-border: #222631;
+  --light-background: #f7f5f0;
+  --light-sidebar: #f0eee9;
+  --light-panel: #fdfcf9;
+  --light-panel-hover: #f1edf7;
+  --light-text: #1d1f26;
+  --light-muted: #676875;
+  --light-faint: #686572;
+  --light-border: #dedbe2;
+  --light-soft-border: #e7e3e8;
+  --accent: #ff7ad9;
+  --accent2: #9fb4ff;
+  --success: #7ad9b4;
+  --warning: #e2c393;
+  --error: #ef969f;
+  --ink: #17131f;
+  --white: #ffffff;
+  --black: #000000;
+  --transparent: transparent;
+  --brand-base: color-mix(in srgb, var(--accent) 37%, var(--accent2));
+  --light-brand: #533768;
+  --radius: 10px;
+  --radius-none: 0;
+  --radius-2xs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sidebar-width: 252px;
+  --header-height: 74px;
+  --shadow-soft: 0 5px 20px
+    color-mix(in srgb, var(--black) 9%, var(--transparent));
+  --shadow-modal: 0 24px 100px
+    color-mix(in srgb, var(--black) 42%, var(--transparent));
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

@@ -1,0 +1,186 @@
+/* Access-key manager: header control and modal dialog. */
+
+.key-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+.key-button .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--brand);
+}
+.key-button:hover,
+.key-button:focus-visible {
+  background: var(--panel-hover);
+  color: var(--text);
+  border-color: var(--brand);
+  outline: none;
+}
+.key-button.has-key {
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+}
+.key-button-mask {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--brand-wash);
+  color: var(--brand);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.keys-dialog .search-dialog-header > .icon {
+  flex: none;
+}
+.keys-dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.keys-dialog .saved-dialog-heading h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.keys-dialog .saved-dialog-heading p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: var(--faint);
+}
+.keys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.key-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-soft, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+.key-option.is-active {
+  border-color: var(--brand);
+  background: var(--brand-wash);
+}
+.key-option-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.key-option-main input[type="radio"] {
+  flex: none;
+  accent-color: var(--brand);
+  margin: 0;
+}
+.key-option-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.key-option-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.key-option-meta {
+  font-size: 10px;
+  color: var(--faint);
+}
+.key-mask {
+  flex: none;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.key-mask-none {
+  color: var(--faint);
+  font-style: italic;
+}
+.keys-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.keys-add .field-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: var(--faint);
+  font-weight: 550;
+}
+.keys-add-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.keys-add-row .input-field {
+  flex: 1;
+  min-width: 0;
+}
+.keys-add-row .button {
+  flex: none;
+}
+.keys-add .field-hint {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.keys-dialog-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.keys-dialog-actions .button[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 620px) {
+  .keys-add-row {
+    flex-wrap: wrap;
+  }
+  .keys-add-row .input-field {
+    flex: 1 1 100%;
+  }
+  .keys-add-row .button {
+    flex: 1 1 100%;
+  }
+  .key-button > span:not(.key-button-mask) {
+    display: none;
+  }
+}

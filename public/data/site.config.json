@@ -1,0 +1,19 @@
+{
+  "brand": { "name": "Compendium", "tagline": "Reference of records", "monogram": "C" },
+  "theme": { "default": "dark", "tokens": { "accent": "#ff7ad9", "accent2": "#9fb4ff" } },
+  "features": { "search": true, "entities": true, "progress": true, "print": true },
+  "labels": { "home": "Home", "collections": "Collections", "entities": "Entities", "search": "Search", "back": "Back", "next": "Next", "empty": "Nothing here yet" },
+  "reader": {
+    "defaultProfile": "lore",
+    "profiles": [
+      { "id": "lore", "label": "Lore", "serif": false, "justify": false, "measure": "68ch", "size": 16, "leading": 1.6, "numbering": false },
+      { "id": "prose", "label": "Fiction", "serif": true, "justify": true, "dropCap": true, "measure": "62ch", "size": 17, "leading": 1.78, "numbering": false },
+      { "id": "article", "label": "Article", "serif": true, "justify": true, "measure": "74ch", "size": 15, "leading": 1.66, "numbering": true }
+    ]
+  },
+  "cardKinds": [
+    { "id": "type-a", "label": "Type A", "color": "#ff7ad9" },
+    { "id": "type-b", "label": "Type B", "color": "#9fb4ff" },
+    { "id": "type-c", "label": "Type C", "color": "#7ad9b4" }
+  ]
+}

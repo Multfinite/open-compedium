@@ -1,0 +1,42 @@
+.theme-dark {
+  color-scheme: dark;
+  --bg: var(--dark-background);
+  --sidebar-bg: var(--dark-sidebar);
+  --panel: var(--dark-panel);
+  --panel-hover: var(--dark-panel-hover);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --faint: var(--dark-faint);
+  --border: var(--dark-border);
+  --border-soft: var(--dark-soft-border);
+  --brand: var(--brand-base);
+  --brand-contrast: var(--ink);
+  --brand-wash: color-mix(in srgb, var(--brand) 10%, var(--sidebar-bg));
+  --header-glow: color-mix(in srgb, var(--brand) 5%, var(--bg));
+  --book-top: color-mix(in srgb, var(--brand) 16%, var(--panel));
+  --book-bottom: color-mix(in srgb, var(--brand) 3%, var(--bg));
+  --book-shadow: color-mix(in srgb, var(--black) 12%, var(--transparent));
+  --overlay: color-mix(in srgb, var(--black) 64%, var(--transparent));
+  --skeleton: color-mix(in srgb, var(--border) 70%, var(--panel));
+}
+.theme-light {
+  color-scheme: light;
+  --bg: var(--light-background);
+  --sidebar-bg: var(--light-sidebar);
+  --panel: var(--light-panel);
+  --panel-hover: var(--light-panel-hover);
+  --text: var(--light-text);
+  --muted: var(--light-muted);
+  --faint: var(--light-faint);
+  --border: var(--light-border);
+  --border-soft: var(--light-soft-border);
+  --brand: color-mix(in srgb, var(--brand-base) 30%, var(--light-brand));
+  --brand-contrast: var(--white);
+  --brand-wash: color-mix(in srgb, var(--brand) 9%, var(--panel));
+  --header-glow: color-mix(in srgb, var(--brand) 6%, var(--bg));
+  --book-top: color-mix(in srgb, var(--brand-base) 30%, var(--panel));
+  --book-bottom: color-mix(in srgb, var(--brand-base) 10%, var(--bg));
+  --book-shadow: color-mix(in srgb, var(--brand) 9%, var(--transparent));
+  --overlay: color-mix(in srgb, var(--ink) 40%, var(--transparent));
+  --skeleton: color-mix(in srgb, var(--border) 65%, var(--panel));
+}

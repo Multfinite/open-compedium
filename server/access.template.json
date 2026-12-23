@@ -1,0 +1,53 @@
+{
+  "roles": {
+    "reader": {
+      "title": "Reader",
+      "prisms": ["audience"],
+      "visibility": ["public"],
+      "knowledge": ["common", "specialist"]
+    },
+    "player": {
+      "title": "Player",
+      "prisms": ["characters", "audience"],
+      "visibility": ["public", "spoiler"],
+      "knowledge": ["common", "specialist", "secret"],
+      "charactersRequired": true
+    },
+    "master": {
+      "title": "Master",
+      "prisms": ["scenario", "characters", "audience"],
+      "visibility": ["public", "spoiler"],
+      "knowledge": ["common", "specialist", "secret", "lost"]
+    },
+    "creator": {
+      "title": "Creator",
+      "prisms": ["omniscient", "scenario", "characters", "audience"],
+      "visibility": ["public", "spoiler", "author", "system"],
+      "knowledge": ["common", "specialist", "secret", "lost", "none"]
+    }
+  },
+  "prisms": {
+    "audience": { "title": "Audience" },
+    "characters": { "title": "Characters" },
+    "scenario": { "title": "Scenario" },
+    "omniscient": { "title": "Omniscient" }
+  },
+  "minimal": { "role": "reader", "prism": "audience" },
+  "resolver": { "type": "local" },
+  "keys": [
+    {
+      "key": "dev-only-key-a",
+      "role": "player",
+      "prism": "characters",
+      "characters": [],
+      "label": "Demo player"
+    },
+    {
+      "key": "dev-only-key-b",
+      "role": "master",
+      "prism": "scenario",
+      "characters": [],
+      "label": "Demo master"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "collections": [
+    {
+      "id": "c-1",
+      "ordinal": "I",
+      "title": "Collection One",
+      "summary": "A starting point for the ideas and details worth keeping.",
+      "reading": {
+        "profile": "prose",
+        "abstract": "A short abstract shown only in the Article profile of the reader. Describe the topic, the scope, and what a reader will find.",
+        "keywords": ["reference", "structure", "reading"],
+        "references": [
+          { "id": "r-1", "text": "Author, A. A sample reference entry rendered at the end of the collection." },
+          { "id": "r-2", "text": "Author, B. A second entry, kept short and neutral." }
+        ]
+      },
+      "sections": [
+        {
+          "id": "s-1-1",
+          "title": "Section One",
+          "profile": "prose",
+          "html": "<p>This is a placeholder paragraph for one / one. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-1-2",
+          "title": "Section Two",
+          "profile": "article",
+          "html": "<p>This is a placeholder paragraph for one / two. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-1-3",
+          "title": "Section Three",
+          "profile": "lore",
+          "html": "<p>This is a placeholder paragraph for one / three. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-1-4",
+          "title": "Section Four",
+          "html": "<p>This is a placeholder paragraph for one / four. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-1-secret",
+          "title": "Restricted Note",
+          "profile": "lore",
+          "access": { "visibility": "spoiler", "knowledge": "secret" },
+          "html": "<p>A note for roles with spoiler visibility and secret knowledge. It is absent from the markup sent to lower roles.</p>",
+          "media": []
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "c-2",
+      "ordinal": "II",
+      "title": "Collection Two",
+      "summary": "A little more context. A few new connections to explore.",
+      "sections": [
+        {
+          "id": "s-2-1",
+          "title": "Section One",
+          "html": "<p>This is a placeholder paragraph for two / one. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-2-2",
+          "title": "Section Two",
+          "html": "<p>This is a placeholder paragraph for two / two. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-2-3",
+          "title": "Section Three",
+          "html": "<p>This is a placeholder paragraph for two / three. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-2-4",
+          "title": "Section Four",
+          "html": "<p>This is a placeholder paragraph for two / four. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "c-3",
+      "ordinal": "III",
+      "title": "Collection Three",
+      "summary": "Related entries, gathered together in one thoughtful place.",
+      "sections": [
+        {
+          "id": "s-3-1",
+          "title": "Section One",
+          "html": "<p>This is a placeholder paragraph for three / one. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-3-2",
+          "title": "Section Two",
+          "html": "<p>This is a placeholder paragraph for three / two. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-3-3",
+          "title": "Section Three",
+          "html": "<p>This is a placeholder paragraph for three / three. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "c-4",
+      "ordinal": "IV",
+      "title": "Collection Four",
+      "summary": "An open space for what comes next. Make it your own.",
+      "sections": [
+        {
+          "id": "s-4-1",
+          "title": "Section One",
+          "html": "<p>This is a placeholder paragraph for four / one. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-4-2",
+          "title": "Section Two",
+          "html": "<p>This is a placeholder paragraph for four / two. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-4-3",
+          "title": "Section Three",
+          "html": "<p>This is a placeholder paragraph for four / three. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-4-4",
+          "title": "Section Four",
+          "html": "<p>This is a placeholder paragraph for four / four. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        },
+        {
+          "id": "s-4-5",
+          "title": "Section Five",
+          "html": "<p>This is a placeholder paragraph for four / five. A small piece of a larger collection, ready for your own words.</p><h2>A place to begin</h2><p>Every entry starts with a little context. This <em>sample passage</em> shows how a section can bring related ideas together.</p><p>Replace this text with a note, a description, or a longer explanation. The structure stays the same; the content is entirely yours.</p><h2>A little more detail</h2><p>Use headings to give a section shape. Add <strong>emphasis</strong> where it helps, and let the rest stay simple.</p><ul><li>A first placeholder detail.</li><li>A related point, kept short.</li><li>One more thing to remember.</li></ul><blockquote>A little structure leaves more room for what matters.</blockquote><h2>Bringing it together</h2><p>This final placeholder brings the section to a close. Follow the next section to keep exploring, or save this one for later.</p>",
+          "media": []
+        }
+      ],
+      "media": []
+    }
+  ],
+  "entities": [
+    {
+      "id": "e-1",
+      "kind": "type-a",
+      "title": "Entity One",
+      "subtitle": "A simple starting point",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-1",
+      "tags": [
+        "tag-1",
+        "tag-3"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-2",
+      "kind": "type-b",
+      "title": "Entity Two",
+      "subtitle": "A related piece of the picture",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-2",
+      "tags": [
+        "tag-2",
+        "tag-4"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-3",
+      "kind": "type-c",
+      "title": "Entity Three",
+      "subtitle": "Something worth coming back to",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-3",
+      "tags": [
+        "tag-3",
+        "tag-5"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-4",
+      "kind": "type-a",
+      "title": "Entity Four",
+      "subtitle": "A little context goes a long way",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-4",
+      "tags": [
+        "tag-1",
+        "tag-2"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-5",
+      "kind": "type-b",
+      "title": "Entity Five",
+      "subtitle": "A detail that connects",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-1",
+      "tags": [
+        "tag-2",
+        "tag-3"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-6",
+      "kind": "type-c",
+      "title": "Entity Six",
+      "subtitle": "Room for another perspective",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-2",
+      "tags": [
+        "tag-3",
+        "tag-4"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-7",
+      "kind": "type-a",
+      "title": "Entity Seven",
+      "subtitle": "A note to build on",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-3",
+      "tags": [
+        "tag-1",
+        "tag-5"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-8",
+      "kind": "type-b",
+      "title": "Entity Eight",
+      "subtitle": "Part of a bigger collection",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-4",
+      "tags": [
+        "tag-2",
+        "tag-2"
+      ],
+      "media": null
+    },
+    {
+      "id": "e-9",
+      "kind": "type-c",
+      "title": "Entity Nine",
+      "subtitle": "An idea for what comes next",
+      "excerpt": "A short placeholder excerpt. Replace it with a description that makes this entry your own.",
+      "collectionId": "c-1",
+      "tags": [
+        "tag-3",
+        "tag-3"
+      ],
+      "media": null
+    }
+  ]
+}
