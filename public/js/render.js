@@ -23,61 +23,68 @@
 
   // tree(data, state, suffix) gives each repeated tree unique disclosure IDs.
   function tree(data, state, suffix = "sidebar") {
+    function renderNode(collection, depth) {
+      const expanded = state.expanded.includes(collection.id);
+      const active = state.route.collectionId === collection.id;
+      const childId = "tree-" + suffix + "-" + collection.id;
+      const children = collection.children || [];
+      return (
+        '<div class="tree-collection" data-depth="' + depth + '" style="--depth:' + depth + '"><div class="tree-collection-row"><button class="tree-toggle" data-action="tree" data-id="' +
+        e(collection.id) +
+        '" aria-label="' +
+        (expanded ? "Collapse " : "Expand ") +
+        e(collection.title) +
+        '" aria-expanded="' +
+        expanded +
+        '" aria-controls="' +
+        childId +
+        '">' +
+        i("chevron") +
+        '</button><a class="tree-collection-link' +
+        (active ? " active" : "") +
+        '" href="#/collection/' +
+        e(collection.id) +
+        '"' +
+        (active && !state.route.sectionId ? ' aria-current="page"' : "") +
+        '><span class="tree-roman">' +
+        e(collection.ordinal) +
+        "</span>" +
+        e(collection.title) +
+        (children.length ? '<span class="tree-count">' + children.length + '</span>' : '') +
+        '</a></div><ul class="tree-children" id="' +
+        childId +
+        '"' +
+        (!expanded ? " hidden" : "") +
+        ">" +
+        collection.sections
+          .map(
+            (section) =>
+              '<li><a class="tree-section' +
+              (state.route.sectionId === section.id ? " active" : "") +
+              '" href="' +
+              sectionUrl(collection, section) +
+              '"' +
+              (state.route.sectionId === section.id
+                ? ' aria-current="page"'
+                : "") +
+              ">" +
+              e(section.title) +
+              ((state.progress[section.id] || 0) >= 99 ? i("check") : "") +
+              "</a></li>",
+          )
+          .join("") +
+        children
+          .map(
+            (child) =>
+              '<li class="tree-child-collection">' + renderNode(child, depth + 1) + "</li>",
+          )
+          .join("") +
+        "</ul></div>"
+      );
+    }
     return (
       '<nav class="tree" aria-label="Collection contents">' +
-      data.collections
-        .map((collection) => {
-          const expanded = state.expanded.includes(collection.id);
-          const active = state.route.collectionId === collection.id;
-          const childId = "tree-" + suffix + "-" + collection.id;
-          return (
-            '<div class="tree-collection"><div class="tree-collection-row"><button class="tree-toggle" data-action="tree" data-id="' +
-            e(collection.id) +
-            '" aria-label="' +
-            (expanded ? "Collapse " : "Expand ") +
-            e(collection.title) +
-            '" aria-expanded="' +
-            expanded +
-            '" aria-controls="' +
-            childId +
-            '">' +
-            i("chevron") +
-            '</button><a class="tree-collection-link' +
-            (active ? " active" : "") +
-            '" href="#/collection/' +
-            e(collection.id) +
-            '"' +
-            (active && !state.route.sectionId ? ' aria-current="page"' : "") +
-            '><span class="tree-roman">' +
-            e(collection.ordinal) +
-            "</span>" +
-            e(collection.title) +
-            '</a></div><ul class="tree-children" id="' +
-            childId +
-            '"' +
-            (!expanded ? " hidden" : "") +
-            ">" +
-            collection.sections
-              .map(
-                (section) =>
-                  '<li><a class="tree-section' +
-                  (state.route.sectionId === section.id ? " active" : "") +
-                  '" href="' +
-                  sectionUrl(collection, section) +
-                  '"' +
-                  (state.route.sectionId === section.id
-                    ? ' aria-current="page"'
-                    : "") +
-                  ">" +
-                  e(section.title) +
-                  ((state.progress[section.id] || 0) >= 99 ? i("check") : "") +
-                  "</a></li>",
-              )
-              .join("") +
-            "</ul></div>"
-          );
-        })
-        .join("") +
+      data.collections.map((collection) => renderNode(collection, 0)).join("") +
       "</nav>"
     );
   }
@@ -138,21 +145,31 @@
   }
 
   function crumbs(data, route) {
-    const collection = data.collections.find(
-      (item) => item.id === route.collectionId,
+    const collection = C.collections.findCollection(
+      data.collections,
+      route.collectionId,
     );
-    if (route.name === "collection" && collection)
-      return [{ title: collection.title }];
-    if (route.name === "section" && collection)
-      return [
-        { title: collection.title, href: "#/collection/" + collection.id },
-        {
-          title:
-            collection.sections.find(
-              (section) => section.id === route.sectionId,
-            )?.title || "Section",
-        },
-      ];
+    if (route.name === "collection" && collection) {
+      const path = C.collections.pathTo(data.collections, collection.id);
+      return path.map((item, index) => ({
+        title: item.title,
+        href: index < path.length - 1 ? "#/collection/" + item.id : undefined,
+      }));
+    }
+    if (route.name === "section" && collection) {
+      const path = C.collections.pathTo(data.collections, collection.id);
+      const items = path.map((item) => ({
+        title: item.title,
+        href: "#/collection/" + item.id,
+      }));
+      items.push({
+        title:
+          collection.sections.find(
+            (section) => section.id === route.sectionId,
+          )?.title || "Section",
+      });
+      return items;
+    }
     if (route.name === "entity")
       return [
         { title: data.config.labels.entities, href: "#/entities" },
@@ -254,14 +271,15 @@
   }
 
   function home(data, state) {
-    let collection = data.collections.find(
-      (item) => item.id === state.lastRead?.collectionId,
+    let collection = C.collections.findCollection(
+      data.collections,
+      state.lastRead?.collectionId,
     );
     let section = collection?.sections.find(
       (item) => item.id === state.lastRead?.sectionId,
     );
     if (!section) {
-      collection = data.collections.find((item) => item.sections.length);
+      collection = C.collections.flattenCollections(data.collections).find((item) => item.sections.length);
       section = collection?.sections[0];
     }
     const percent = state.progress[section?.id] || 0;
@@ -339,10 +357,12 @@
   }
 
   function collectionView(data, state) {
-    const collection = data.collections.find(
-      (item) => item.id === state.route.collectionId,
+    const collection = C.collections.findCollection(
+      data.collections,
+      state.route.collectionId,
     );
     if (!collection) return notFound(data);
+    const children = collection.children || [];
     const related = data.entities.filter(
       (item) => item.collectionId === collection.id,
     );
@@ -354,26 +374,20 @@
       e(collection.ordinal) +
       ' <span class="muted">/ ' +
       collection.sections.length +
-      " sections</span></div><h1>" +
+      " sections" +
+      (children.length ? ", " + children.length + " nested" : "") +
+      "</span></div><h1>" +
       e(collection.title) +
       "</h1><p>" +
       e(collection.summary) +
       '</p><div class="intro-actions">' +
       (collection.sections.length
-        ? '<a class="button primary" href="' +
-          sectionUrl(collection, collection.sections[0]) +
+        ? '<a class="button primary" href="#/read/' +
+          e(collection.id) +
           '">' +
           i("book") +
           "Start reading" +
           i("arrow") +
-          "</a>"
-        : "") +
-      (collection.sections.length
-        ? '<a class="button secondary" href="#/read/' +
-          e(collection.id) +
-          '">' +
-          i("book") +
-          "Read together" +
           "</a>"
         : "") +
       (data.config.features.print
@@ -383,6 +397,15 @@
         : "") +
       "</div></header>" +
       u.media(collection.media) +
+      (children.length
+        ? '<section class="related-section"><div class="section-heading"><h2>Nested collections</h2><span class="entities-caption">' +
+          children.length +
+          '</span></div><div class="collection-grid">' +
+          children
+            .map((item, index) => u.collectionCard(item, index))
+            .join("") +
+          "</div></section>"
+        : "") +
       '<div class="reading-layout"><section><div class="section-heading"><h2>In this collection</h2><span class="entities-caption">' +
       completed +
       " of " +
@@ -391,9 +414,9 @@
       (collection.sections
         .map(
           (section, index) =>
-            '<a href="' +
+            '<div class="section-list-item"><a class="section-list-main" href="' +
             sectionUrl(collection, section) +
-            '" class="section-list-item"><span class="section-list-number">' +
+            '"><span class="section-list-number">' +
             String(index + 1).padStart(2, "0") +
             '</span><div class="section-list-copy"><h3>' +
             e(section.title) +
@@ -401,7 +424,15 @@
             e(C.search.plain(section.html).slice(0, 90)) +
             "</p></div>" +
             i((state.progress[section.id] || 0) >= 99 ? "check" : "arrow") +
-            "</a>",
+            '</a><a class="section-list-read" href="#/read/' +
+            e(collection.id) +
+            "/" +
+            e(section.id) +
+            '" aria-label="Read: ' +
+            e(section.title) +
+            '">' +
+            i("book") +
+            "</a></div>",
         )
         .join("") ||
         u.empty(
@@ -411,6 +442,7 @@
       '</div></section><aside class="reading-aside"><div class="eyebrow">About this collection</div><p>' +
       collection.sections.length +
       " sections<br>" +
+      (children.length ? children.length + " nested<br>" : "") +
       related.length +
       " connected entities</p>" +
       (data.config.features.progress
@@ -437,8 +469,9 @@
   }
 
   function sectionView(data, state) {
-    const collection = data.collections.find(
-      (item) => item.id === state.route.collectionId,
+    const collection = C.collections.findCollection(
+      data.collections,
+      state.route.collectionId,
     );
     const section = collection?.sections.find(
       (item) => item.id === state.route.sectionId,
@@ -453,7 +486,7 @@
     headings.forEach((heading, index) => {
       heading.id = "part-" + (index + 1);
     });
-    const flat = data.collections.flatMap((item) =>
+    const flat = C.collections.flattenCollections(data.collections).flatMap((item) =>
       item.sections.map((child) => ({ collection: item, section: child })),
     );
     const current = flat.findIndex((item) => item.section.id === section.id);
@@ -599,8 +632,9 @@
     if (!data.config.features.entities) return notFound(data);
     const entity = data.entities.find((item) => item.id === state.route.id);
     if (!entity) return notFound(data);
-    const collection = data.collections.find(
-      (item) => item.id === entity.collectionId,
+    const collection = C.collections.findCollection(
+      data.collections,
+      entity.collectionId,
     );
     const kind = data.config.cardKinds.find((item) => item.id === entity.kind);
     const isSaved = saved(state, "entity", entity.id);
@@ -939,8 +973,9 @@
   }
 
   function readerView(data, state) {
-    const collection = data.collections.find(
-      (item) => item.id === state.route.collectionId,
+    const collection = C.collections.findCollection(
+      data.collections,
+      state.route.collectionId,
     );
     if (!collection) return notFound(data);
     const config = data.config.reader || {};
@@ -949,8 +984,32 @@
         ? config.profiles
         : READER_PROFILES;
     const meta = collection.reading || {};
-    const sectionHtml = collection.sections
-      .map((section) => {
+    // Subcollections read as their own parts of the same continuous text.
+    const parts = [];
+    const collectParts = (node, depth) => {
+      parts.push({ node, depth });
+      (node.children || []).forEach((kid) => collectParts(kid, depth + 1));
+    };
+    collectParts(collection, 0);
+    const stream = [];
+    parts.forEach(({ node, depth }) => {
+      if (parts.length > 1)
+        stream.push({ part: node, depth });
+      node.sections.forEach((section) => stream.push({ section, partNode: node }));
+    });
+    const sectionHtml = stream
+      .map((item) => {
+        if (item.part)
+          return (
+            '<h1 class="reader-part-title" id="read-part-' +
+            e(item.part.id) +
+            '" data-depth="' +
+            item.depth +
+            '">' +
+            e(item.part.title) +
+            "</h1>"
+          );
+        const section = item.section;
         const kind = section.kind || "body";
         const doc = new DOMParser().parseFromString(
           u.safeHtml(section.html || ""),
@@ -1068,7 +1127,37 @@
           " Print</button></div>"
         : "") +
       "</div>" +
-      '<div class="reader-body"><article class="reader-article">' +
+      '<div class="reader-body">' +
+      (stream.length > 1
+        ? '<nav class="reader-toc" aria-label="Table of contents"><div class="eyebrow">Table of contents</div>' +
+          stream
+            .map((item, index) =>
+              item.part
+                ? '<a class="reader-toc-part" href="#/read/' +
+                  e(collection.id) +
+                  '" data-action="scroll-to" data-target="read-part-' +
+                  e(item.part.id) +
+                  '"><span class="reader-toc-num">' +
+                  String(index + 1).padStart(2, "0") +
+                  "</span>" +
+                  e(item.part.title) +
+                  "</a>"
+                : '<a href="#/read/' +
+                  e(collection.id) +
+                  "/" +
+                  e(item.section.id) +
+                  '" data-action="scroll-to" data-target="read-' +
+                  e(item.section.id) +
+                  '"><span class="reader-toc-num">' +
+                  String(index + 1).padStart(2, "0") +
+                  "</span>" +
+                  e(item.section.title) +
+                  "</a>",
+            )
+            .join("") +
+          "</nav>"
+        : "") +
+      '<article class="reader-article">' +
       abstract +
       sectionHtml +
       references +
@@ -1094,7 +1183,11 @@
       '><span class="key-option-copy"><span class="key-option-title">' +
       e(title) +
       "</span>" +
-      (meta ? '<span class="key-option-meta">' + e(meta) + "</span>" : "") +
+      (meta
+        ? '<span class="key-option-meta">' +
+          e(typeof meta === "string" ? meta : meta?.label || "") +
+          "</span>"
+        : "") +
       '</span>' +
       (masked
         ? '<code class="key-mask">' + e(masked) + "</code>"

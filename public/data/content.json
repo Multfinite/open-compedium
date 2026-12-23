@@ -9,10 +9,20 @@
       "reading": {
         "profile": "prose",
         "abstract": "A short abstract shown only in the Article profile of the reader. Describe the topic, the scope, and what a reader will find.",
-        "keywords": ["reference", "structure", "reading"],
+        "keywords": [
+          "reference",
+          "structure",
+          "reading"
+        ],
         "references": [
-          { "id": "r-1", "text": "Author, A. A sample reference entry rendered at the end of the collection." },
-          { "id": "r-2", "text": "Author, B. A second entry, kept short and neutral." }
+          {
+            "id": "r-1",
+            "text": "Author, A. A sample reference entry rendered at the end of the collection."
+          },
+          {
+            "id": "r-2",
+            "text": "Author, B. A second entry, kept short and neutral."
+          }
         ]
       },
       "sections": [
@@ -47,12 +57,38 @@
           "id": "s-1-secret",
           "title": "Restricted Note",
           "profile": "lore",
-          "access": { "visibility": "spoiler", "knowledge": "secret" },
+          "access": {
+            "visibility": "spoiler",
+            "knowledge": "secret"
+          },
           "html": "<p>A note for roles with spoiler visibility and secret knowledge. It is absent from the markup sent to lower roles.</p>",
           "media": []
         }
       ],
-      "media": []
+      "media": [],
+      "children": [
+        {
+          "id": "c-1-1",
+          "ordinal": "I.A",
+          "title": "Nested Collection",
+          "summary": "A collection inside another collection, useful for grouping related material.",
+          "sections": [
+            {
+              "id": "s-1-1-1",
+              "title": "Nested Section One",
+              "html": "<p>A placeholder section inside a nested collection. It shows that collections can hold both sections and children.</p>",
+              "media": []
+            },
+            {
+              "id": "s-1-1-2",
+              "title": "Nested Section Two",
+              "html": "<p>Another nested section. Use nested collections when a topic naturally splits into subtopics.</p>",
+              "media": []
+            }
+          ],
+          "media": []
+        }
+      ]
     },
     {
       "id": "c-2",

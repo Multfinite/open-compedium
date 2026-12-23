@@ -171,8 +171,8 @@
   color: var(--muted);
 }
 .tree-children {
-  margin: 1px 0 10px 35px;
-  padding: 0 0 0 15px;
+  margin: 1px 0 10px 12px;
+  padding: 0 0 0 5px;
   border-left: 1px solid var(--border);
   list-style: none;
 }
@@ -209,6 +209,26 @@
   height: 12px;
   width: 12px;
   color: var(--success);
+}
+.tree-child-collection {
+  list-style: none;
+  margin: 2px 0;
+  padding-left: 0;
+}
+.tree-child-collection > .tree-collection {
+  padding-left: 1px;
+}
+.tree-count {
+  margin-left: auto;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-size: 9px;
+  line-height: 14px;
+  color: var(--faint);
+  text-align: center;
 }
 .sidebar-bottom {
   padding: 18px 21px 21px;
@@ -619,10 +639,33 @@
 }
 .section-list-item {
   display: flex;
-  gap: 20px;
+  gap: 12px;
   align-items: center;
   padding: 23px 0;
   border-bottom: 1px solid var(--border);
+}
+.section-list-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
+  align-items: center;
+}
+.section-list-read {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+}
+.section-list-read:hover,
+.section-list-read:focus-visible {
+  color: var(--brand);
+  border-color: var(--brand);
 }
 .section-list-item:first-child {
   border-top: 1px solid var(--border);
@@ -653,6 +696,7 @@
 }
 .related-section {
   margin-top: 43px;
+  margin-bottom: 30px;
 }
 .prose {
   color: var(--muted);

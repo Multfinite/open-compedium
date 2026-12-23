@@ -56,6 +56,8 @@ After changing JSON for direct-file distribution, run `node scripts/sync-fallbac
 
 The root object has `schema: 1`, `collections: []`, and `entities: []`. Empty arrays are valid. IDs are globally unique and use letters, numbers, underscores, or hyphens. Array order is display order.
 
+A collection may include an optional `children` array containing nested collections of the same schema (recursive, arbitrary depth). IDs must be globally unique across the whole tree (top-level collections, nested collections, and sections). A node may have both `sections` and `children`. The home grid shows top-level collections; the tree, search, routes, and reader resolve nested collections by id.
+
 A collection:
 
 ```json

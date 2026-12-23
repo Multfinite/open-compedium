@@ -162,15 +162,23 @@
       closeModal(false);
       toggleMenu(false);
       state.route = parseRoute();
-      const collection = data.collections.find(
-        (item) => item.id === state.route.collectionId,
+      const collection = C.collections.findCollection(
+        data.collections,
+        state.route.collectionId,
       );
       const section = collection?.sections.find(
         (item) => item.id === state.route.sectionId,
       );
-      if (collection && !state.expanded.includes(collection.id)) {
-        state.expanded.push(collection.id);
-        C.storage.set("expanded", state.expanded);
+      if (collection) {
+        const path = C.collections.pathTo(data.collections, collection.id);
+        let changed = false;
+        path.forEach((node) => {
+          if (!state.expanded.includes(node.id)) {
+            state.expanded.push(node.id);
+            changed = true;
+          }
+        });
+        if (changed) C.storage.set("expanded", state.expanded);
       }
       if (section) {
         state.lastRead = { collectionId: collection.id, sectionId: section.id };
@@ -275,7 +283,7 @@
 
     function savedRecords() {
       const records = [];
-      data.collections.forEach((collection) =>
+      C.collections.flattenCollections(data.collections).forEach((collection) =>
         collection.sections.forEach((section) => {
           if (state.bookmarks.includes("section:" + section.id))
             records.push({
@@ -406,14 +414,15 @@
         };
         state.searchIndex = C.search.build(data);
         const validRecords = new Set(
-          data.collections
+          C.collections.flattenCollections(data.collections)
             .flatMap((collection) =>
               collection.sections.map((section) => "section:" + section.id),
             )
             .concat(data.entities.map((entity) => "entity:" + entity.id)),
         );
+        const allCollections = C.collections.flattenCollections(data.collections);
         state.expanded = state.expanded.filter((id) =>
-          data.collections.some((collection) => collection.id === id),
+          allCollections.some((collection) => collection.id === id),
         );
         state.bookmarks = state.bookmarks.filter((key) =>
           validRecords.has(key),
@@ -475,10 +484,10 @@
       root.querySelectorAll('[data-action="tree"]').forEach((button) => {
         if (button.dataset.id !== id) return;
         button.setAttribute("aria-expanded", String(open));
-        const collection = data.collections.find((item) => item.id === id);
+        const collection = C.collections.findCollection(data.collections, id);
         button.setAttribute(
           "aria-label",
-          (open ? "Collapse " : "Expand ") + collection.title,
+          (open ? "Collapse " : "Expand ") + (collection ? collection.title : id),
         );
         const children = root.querySelector(
           "#" + button.getAttribute("aria-controls"),
@@ -536,12 +545,11 @@
           }
         } else if (action === "tree") toggleTree(actionElement.dataset.id);
         else if (action === "expand-all") {
-          const allOpen = data.collections.every((collection) =>
+          const all = C.collections.flattenCollections(data.collections);
+          const allOpen = all.every((collection) =>
             state.expanded.includes(collection.id),
           );
-          data.collections.forEach((collection) =>
-            toggleTree(collection.id, !allOpen),
-          );
+          all.forEach((collection) => toggleTree(collection.id, !allOpen));
           if (window.innerWidth <= 780) toggleMenu(true);
         } else if (action === "home-kind") {
           state.homeKind = actionElement.dataset.kind;
@@ -843,8 +851,9 @@
           return Array.isArray(value) ? value : fallback;
         };
         const storedProgress = C.storage.get("progress", {});
+        const allCollections = C.collections.flattenCollections(data.collections);
         const validBookmarks = new Set(
-          data.collections
+          allCollections
             .flatMap((collection) =>
               collection.sections.map((section) => "section:" + section.id),
             )
@@ -856,7 +865,7 @@
             "expanded",
             data.collections[0] ? [data.collections[0].id] : [],
           ).filter((id) =>
-            data.collections.some((collection) => collection.id === id),
+            allCollections.some((collection) => collection.id === id),
           ),
           bookmarks: arraySetting("bookmarks", []).filter((key) =>
             validBookmarks.has(key),

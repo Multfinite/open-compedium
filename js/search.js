@@ -10,7 +10,8 @@
     plain,
     build(data) {
       const records = [];
-      data.collections.forEach((collection) => {
+      const all = C.collections.flattenCollections(data.collections);
+      all.forEach((collection) => {
         records.push({
           group: "Collections",
           title: collection.title,

@@ -9,6 +9,47 @@
   const fail = (message) => {
     throw new Error(message);
   };
+
+  function walk(collections, cb, parent, depth) {
+    (collections || []).forEach((node) => {
+      cb(node, parent || null, depth || 0);
+      if (Array.isArray(node.children) && node.children.length)
+        walk(node.children, cb, node, (depth || 0) + 1);
+    });
+  }
+
+  function flattenCollections(collections) {
+    const out = [];
+    walk(collections, (node) => out.push(node));
+    return out;
+  }
+
+  function findCollection(collections, id) {
+    let found = null;
+    walk(collections, (node) => {
+      if (!found && node.id === id) found = node;
+    });
+    return found;
+  }
+
+  function parentOf(collections, id) {
+    let parent = null;
+    walk(collections, (node, p) => {
+      if (!parent && node.id === id) parent = p || null;
+    });
+    return parent;
+  }
+
+  function pathTo(collections, id) {
+    const path = [];
+    let current = findCollection(collections, id);
+    while (current) {
+      path.unshift(current);
+      current = parentOf(collections, current.id);
+    }
+    return path;
+  }
+
   function validateConfig(config) {
     if (
       !config ||
@@ -79,7 +120,8 @@
         : typeof media === "object" &&
           isText(media.src) &&
           typeof media.alt === "string");
-    content.collections.forEach((collection) => {
+
+    function validateCollection(collection) {
       register(collection.id);
       if (
         !isText(collection.title) ||
@@ -101,8 +143,17 @@
         )
           fail("Every section needs a title, HTML string, and valid media.");
       });
-    });
-    const collectionIds = new Set(content.collections.map((item) => item.id));
+      if (collection.children !== undefined) {
+        if (!Array.isArray(collection.children))
+          fail("Collection children must be an array.");
+        collection.children.forEach((child) => validateCollection(child));
+      }
+    }
+
+    content.collections.forEach((collection) => validateCollection(collection));
+    const collectionIds = new Set(
+      flattenCollections(content.collections).map((item) => item.id),
+    );
     const kinds = new Set(config.cardKinds.map((item) => item.id));
     content.entities.forEach((entity) => {
       register(entity.id);
@@ -140,6 +191,7 @@
       fail("Could not load " + path + " (" + response.status + ").");
     return response.json();
   }
+  C.collections = { walk, flattenCollections, findCollection, parentOf, pathTo };
   C.store = {
     async loadConfig(signal) {
       return validateConfig(
