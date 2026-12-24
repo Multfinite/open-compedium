@@ -267,8 +267,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 209px;
-  padding: 20px 19px 0;
+  min-height: 175px;
+  padding: 18px 19px 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
@@ -302,13 +302,14 @@
 .collection-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 15px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 .collection-ordinal {
+  flex: 0 0 auto;
   color: var(--tint);
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 24px;
   line-height: 1;
   opacity: 0.86;
 }
@@ -317,6 +318,8 @@
   opacity: 1;
 }
 .card-arrow {
+  margin-left: auto;
+  flex: 0 0 auto;
   color: var(--faint);
   opacity: 0.65;
 }
@@ -329,9 +332,11 @@
   opacity: 1;
 }
 .collection-card h3 {
+  flex: 1;
+  min-width: 0;
   font-size: 17px;
   font-weight: 550;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 .collection-card > p {
   display: -webkit-box;
@@ -947,7 +952,7 @@ button.chip:hover {
     min-height: 43px;
   }
   .collection-card-top {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
   }
   .resume-card {
     padding: 16px;
@@ -997,14 +1002,14 @@ button.chip:hover {
     font-size: 10px;
   }
   .collection-card {
-    min-height: 216px;
-    padding: 23px 23px 0;
+    min-height: 185px;
+    padding: 20px 23px 0;
   }
   .collection-card-top {
-    margin-bottom: 17px;
+    margin-bottom: 10px;
   }
   .collection-ordinal {
-    font-size: 36px;
+    font-size: 28px;
   }
   .collection-card h3 {
     font-size: 17px;

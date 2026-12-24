@@ -153,12 +153,11 @@
         e(collection.id) +
         '"><div class="collection-card-top"><span class="collection-ordinal">' +
         e(collection.ordinal) +
-        '</span><span class="card-arrow">' +
-        i("upRight") +
-        "</span></div><h3>" +
-        (collection.ordinal ? e(collection.ordinal) + ". " : "") +
+        '</span><h3>' +
         e(collection.title) +
-        "</h3><p>" +
+        '</h3><span class="card-arrow">' +
+        i("upRight") +
+        "</span></div><p>" +
         e(collection.summary) +
         '</p><div class="collection-card-footer">' +
         i("layers") +
