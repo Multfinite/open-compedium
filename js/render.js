@@ -149,7 +149,7 @@
       data.collections,
       route.collectionId,
     );
-    if (route.name === "collection" && collection) {
+    if ((route.name === "collection" || route.name === "read") && collection) {
       const path = C.collections.pathTo(data.collections, collection.id);
       return path.map((item, index) => ({
         title: item.title,
@@ -1162,7 +1162,7 @@
       : "";
     return (
       '<div class="reader-shell">' +
-      crumbs(data, state.route) +
+      u.breadcrumbs(crumbs(data, state.route)) +
       '<header class="reader-head"><div class="eyebrow">Reading room</div><h1>' +
       e(collection.title) +
       "</h1><p>" +
