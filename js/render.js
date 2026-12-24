@@ -377,6 +377,7 @@
       " sections" +
       (children.length ? ", " + children.length + " nested" : "") +
       "</span></div><h1>" +
+      (collection.ordinal ? e(collection.ordinal) + ". " : "") +
       e(collection.title) +
       "</h1><p>" +
       e(collection.summary) +
@@ -1006,6 +1007,7 @@
             '" data-depth="' +
             item.depth +
             '">' +
+            (item.part.ordinal ? e(item.part.ordinal) + ". " : "") +
             e(item.part.title) +
             "</h1>"
           );
@@ -1108,8 +1110,8 @@
             .join("") +
           "</ol></section>"
         : "";
-    const tocNode = (node, path, depth) => {
-      const num = path.join(".");
+    const tocNode = (node, depth) => {
+      const num = node.ordinal ? e(node.ordinal) + "." : "";
       const partHref = "#/read/" + e(collection.id) + "/" + e(node.id);
       const partRow =
         '<a class="reader-toc-part" href="' +
@@ -1117,7 +1119,7 @@
         '" data-action="scroll-to" data-target="read-part-' +
         e(node.id) +
         '"><span class="reader-toc-num">' +
-        e(num) +
+        num +
         '</span>' +
         i("collection") +
         "<span>" +
@@ -1125,8 +1127,7 @@
         "</span></a>";
       const sections = node.sections || [];
       const rows = [];
-      sections.forEach((section, index) => {
-        const secNum = [...path, index + 1].join(".");
+      sections.forEach((section) => {
         rows.push(
           '<li class="reader-toc-item"><a class="reader-toc-section" href="#/read/' +
             e(collection.id) +
@@ -1134,16 +1135,13 @@
             e(section.id) +
             '" data-action="scroll-to" data-target="read-' +
             e(section.id) +
-            '"><span class="reader-toc-num">' +
-            e(secNum) +
-            "</span><span>" +
+            '"><span>' +
             e(section.title) +
             "</span></a></li>",
         );
       });
-      (node.children || []).forEach((child, index) => {
-        const childPath = [...path, sections.length + index + 1];
-        rows.push(tocNode(child, childPath, depth + 1));
+      (node.children || []).forEach((child) => {
+        rows.push(tocNode(child, depth + 1));
       });
       return (
         '<li class="reader-toc-node" data-depth="' +
@@ -1157,13 +1155,14 @@
     const tocHtml = stream.length > 1
       ? '<nav class="reader-toc" aria-label="Table of contents"><div class="eyebrow">Table of contents</div>' +
         '<ul class="reader-toc-tree">' +
-        tocNode(collection, [1], 0) +
+        tocNode(collection, 0) +
         "</ul></nav>"
       : "";
     return (
       '<div class="reader-shell">' +
       u.breadcrumbs(crumbs(data, state.route)) +
       '<header class="reader-head"><div class="eyebrow">Reading room</div><h1>' +
+      (collection.ordinal ? e(collection.ordinal) + ". " : "") +
       e(collection.title) +
       "</h1><p>" +
       e(collection.summary || "") +

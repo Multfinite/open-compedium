@@ -156,6 +156,7 @@
         '</span><span class="card-arrow">' +
         i("upRight") +
         "</span></div><h3>" +
+        (collection.ordinal ? e(collection.ordinal) + ". " : "") +
         e(collection.title) +
         "</h3><p>" +
         e(collection.summary) +
