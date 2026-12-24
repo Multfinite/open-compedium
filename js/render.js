@@ -7,6 +7,25 @@
   const sectionUrl = (collection, section) =>
     "#/collection/" + collection.id + "/" + section.id;
   const saved = (state, type, id) => state.bookmarks.includes(type + ":" + id);
+  function accessBadge(section, state) {
+    const access = section && section.access;
+    if (!access) return "";
+    const vis = access.visibility || "public";
+    const know = access.knowledge || "common";
+    if (vis === "public" && know === "common") return "";
+    const acc = (state && state.access) || {};
+    const why =
+      acc.role && acc.prism && acc.role !== "full"
+        ? "unlocked by key: " + acc.role + " × " + acc.prism
+        : "full version";
+    return (
+      '<span class="access-badge"><span class="access-badge-box"><span class="access-badge-tags">' +
+      e(vis + " · " + know) +
+      '</span><span class="access-badge-why">' +
+      e(why) +
+      "</span></span></span>"
+    );
+  }
   const entityCards = (entities, data, state) =>
     entities
       .map((entity) =>
@@ -519,6 +538,7 @@
           "Print</button>"
         : "") +
       '</div></header><div class="reading-layout"><div><article class="prose" id="reading-article">' +
+      accessBadge(section, state) +
       doc.body.innerHTML +
       u.media(section.media) +
       "</article>" +
@@ -1027,6 +1047,7 @@
         const media = u.media(section.media);
         const profile = profileFor(section, collection, config, profiles);
         const typed = profileClasses(profile);
+        const badge = accessBadge(section, state);
         if (kind === "reference")
           return (
             '<section class="reader-section reader-references ' +
@@ -1036,6 +1057,7 @@
             '" id="read-' +
             e(section.id) +
             '">' +
+            badge +
             title +
             doc.body.innerHTML +
             media +
@@ -1050,6 +1072,7 @@
             '" id="read-' +
             e(section.id) +
             '">' +
+            badge +
             doc.body.innerHTML +
             (section.title ? "<figcaption>" + e(section.title) + "</figcaption>" : "") +
             media +
@@ -1064,6 +1087,7 @@
             '" id="read-' +
             e(section.id) +
             '">' +
+            badge +
             title +
             doc.body.innerHTML +
             media +
@@ -1077,6 +1101,7 @@
           '" id="read-' +
           e(section.id) +
           '">' +
+          badge +
           title +
           doc.body.innerHTML +
           media +
