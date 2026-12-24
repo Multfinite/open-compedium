@@ -1108,6 +1108,58 @@
             .join("") +
           "</ol></section>"
         : "";
+    const tocNode = (node, path, depth) => {
+      const num = path.join(".");
+      const partHref = "#/read/" + e(collection.id) + "/" + e(node.id);
+      const partRow =
+        '<a class="reader-toc-part" href="' +
+        partHref +
+        '" data-action="scroll-to" data-target="read-part-' +
+        e(node.id) +
+        '"><span class="reader-toc-num">' +
+        e(num) +
+        '</span>' +
+        i("collection") +
+        "<span>" +
+        e(node.title) +
+        "</span></a>";
+      const sections = node.sections || [];
+      const rows = [];
+      sections.forEach((section, index) => {
+        const secNum = [...path, index + 1].join(".");
+        rows.push(
+          '<li class="reader-toc-item"><a class="reader-toc-section" href="#/read/' +
+            e(collection.id) +
+            "/" +
+            e(section.id) +
+            '" data-action="scroll-to" data-target="read-' +
+            e(section.id) +
+            '"><span class="reader-toc-num">' +
+            e(secNum) +
+            "</span><span>" +
+            e(section.title) +
+            "</span></a></li>",
+        );
+      });
+      (node.children || []).forEach((child, index) => {
+        const childPath = [...path, sections.length + index + 1];
+        rows.push(tocNode(child, childPath, depth + 1));
+      });
+      return (
+        '<li class="reader-toc-node" data-depth="' +
+        depth +
+        '">' +
+        partRow +
+        (rows.length ? '<ul class="reader-toc-children">' + rows.join("") + "</ul>" : "") +
+        "</li>"
+      );
+    };
+    const tocHtml = stream.length > 1
+      ? '<nav class="reader-toc" aria-label="Table of contents"><div class="eyebrow">Table of contents</div>' +
+        '<ul class="reader-toc-tree">' +
+        tocNode(collection, [1], 0) +
+        "</ul></nav>"
+      : "";
     return (
       '<div class="reader-shell">' +
       crumbs(data, state.route) +
@@ -1128,36 +1180,8 @@
         : "") +
       "</div>" +
       '<div class="reader-body">' +
-      (stream.length > 1
-        ? '<nav class="reader-toc" aria-label="Table of contents"><div class="eyebrow">Table of contents</div>' +
-          stream
-            .map((item, index) =>
-              item.part
-                ? '<a class="reader-toc-part" href="#/read/' +
-                  e(collection.id) +
-                  '" data-action="scroll-to" data-target="read-part-' +
-                  e(item.part.id) +
-                  '"><span class="reader-toc-num">' +
-                  String(index + 1).padStart(2, "0") +
-                  "</span>" +
-                  e(item.part.title) +
-                  "</a>"
-                : '<a href="#/read/' +
-                  e(collection.id) +
-                  "/" +
-                  e(item.section.id) +
-                  '" data-action="scroll-to" data-target="read-' +
-                  e(item.section.id) +
-                  '"><span class="reader-toc-num">' +
-                  String(index + 1).padStart(2, "0") +
-                  "</span>" +
-                  e(item.section.title) +
-                  "</a>",
-            )
-            .join("") +
-          "</nav>"
-        : "") +
-      '<article class="reader-article">' +
+      tocHtml +
+            '<article class="reader-article">' +
       abstract +
       sectionHtml +
       references +

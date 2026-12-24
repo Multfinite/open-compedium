@@ -293,3 +293,58 @@
   .reader-section { break-inside: auto; }
   .reader-section-title { break-after: avoid; }
 }
+
+/* Reader TOC tree: hierarchical numbers, indentation and guide lines. */
+.reader-toc {
+  gap: 0;
+}
+.reader-toc-tree,
+.reader-toc-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reader-toc-children {
+  margin-left: 9px;
+  padding-left: 11px;
+  border-left: 1px solid var(--border-soft);
+}
+.reader-toc a {
+  align-items: center;
+  gap: 7px;
+  padding: 4px 4px 4px 0;
+  line-height: 1.35;
+}
+.reader-toc-num {
+  flex: 0 0 auto;
+  min-width: 24px;
+  font-size: 10px;
+  letter-spacing: 0.1px;
+}
+.reader-toc-part {
+  margin-top: 6px;
+  font-weight: 650;
+  color: var(--text);
+}
+.reader-toc-part:first-child {
+  margin-top: 0;
+}
+.reader-toc-part .icon {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.reader-toc-part .reader-toc-num {
+  color: var(--accent);
+}
+.reader-toc-section {
+  color: var(--muted);
+}
+.reader-toc-section .reader-toc-num {
+  color: var(--faint);
+}
+.reader-toc a:hover,
+.reader-toc a:focus-visible {
+  color: var(--accent);
+}

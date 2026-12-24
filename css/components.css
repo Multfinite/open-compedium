@@ -741,8 +741,6 @@ button.chip:hover {
   min-height: 170px;
   overflow-y: auto;
   padding: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) var(--transparent);
 }
 .search-group-title {
   padding: 13px 10px 9px;

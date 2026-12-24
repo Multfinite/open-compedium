@@ -48,8 +48,6 @@
   flex: 1;
   overflow-y: auto;
   padding: 0 16px 30px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) var(--transparent);
 }
 .main-nav {
   display: flex;
@@ -518,6 +516,7 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
+.type-tabs::-webkit-scrollbar { display: none; }
 .type-tab {
   display: inline-flex;
   align-items: center;

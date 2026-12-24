@@ -241,3 +241,32 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+/* Themed scrollbars: slim, rounded, tinted with the active palette. */
+:root {
+  --scrollbar-track: color-mix(in srgb, var(--sidebar-bg) 65%, var(--transparent));
+  --scrollbar-thumb: color-mix(in srgb, var(--border) 62%, var(--brand) 38%);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--brand) 58%, var(--border));
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
