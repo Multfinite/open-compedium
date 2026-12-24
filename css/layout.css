@@ -361,8 +361,8 @@
   border-color: var(--border-soft);
 }
 .main-content {
-  max-width: 1420px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 0 42px 32px;
 }
 .main-content:focus {

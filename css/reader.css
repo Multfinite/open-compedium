@@ -1,13 +1,15 @@
 /* Reader: sequential long-form reading with interchangeable typographic profiles. */
 
 .reader-shell {
-  max-width: 1160px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding-bottom: 24px;
+  --reader-title-indent: 20px;
+  --reader-text-indent: 48px;
 }
 
 .reader-head {
-  padding: 18px 0 6px;
+  padding: 18px 0 6px var(--reader-title-indent);
 }
 
 .reader-head h1 {
@@ -17,7 +19,7 @@
 }
 
 .reader-head p {
-  max-width: 68ch;
+  max-width: none;
   color: var(--muted);
 }
 
@@ -123,7 +125,7 @@
 }
 
 .reader-part-title {
-  margin: 1.6em 0 .5em;
+  margin: 1.6em 0 .5em var(--reader-title-indent);
   padding-top: .7em;
   border-top: 1px solid var(--border);
   font-size: 1.7em;
@@ -155,8 +157,8 @@
   --reader-size: 16px;
   --reader-measure: 68ch;
   --reader-leading: 1.65;
-  max-width: var(--reader-measure);
-  margin: 0 auto 26px;
+  max-width: none;
+  margin: 0 0 26px var(--reader-text-indent);
   font-size: var(--reader-size);
   line-height: var(--reader-leading);
 }
@@ -183,6 +185,7 @@
 }
 
 .reader-article h1 { font-size: 2.05em; line-height: 1.15; margin: 1.1em 0 .5em; }
+.reader-article .reader-part-title { margin-left: var(--reader-title-indent); }
 .reader-article h2 { font-size: 1.5em; line-height: 1.2; margin: 1.2em 0 .45em; }
 .reader-article h3 { font-size: 1.22em; line-height: 1.25; margin: 1.1em 0 .4em; }
 .reader-article h4 { font-size: 1.05em; line-height: 1.3; margin: 1em 0 .35em; }
